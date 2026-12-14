@@ -1,49 +1,33 @@
-# Publish Shamsara 1.0.4 under MilMit
+# Shamsara publication status
 
 ## Public identity
 
 - Maintainer: MilMit
 - Website: https://milmit.net/
-- GitHub organization: https://github.com/MilMit
+- GitHub: https://github.com/MilMit/Shamsara
 - Telegram: https://t.me/milmit_net
 - Instagram: https://instagram.com/milmit_net
-- Package: `org.shamsara.calendar`
-- Current release candidate: `1.0.4`
+- Sileo source: https://milmit.github.io/Shamsara/
 
-The addresses above are linked from the MilMit website. The Shamsara repository was not found under the personal account or the MilMit organization when checked. Create `MilMit/Shamsara` or confirm that the connected GitHub account has permission to create repositories in that organization.
+## Current 1.0.4 release candidate
 
-## GitHub source and release
+The public source repository is `MilMit/Shamsara`. The `main` branch contains the Shamsara 1.0.4 release candidate and the ARM64 iOS 12 DEB at `apt/debs/org.shamsara.calendar_1.0.4_iphoneos-arm.deb`. The package checksum is stored in `apt/SHA256SUMS`.
 
-1. Sign in to GitHub as a MilMit organization owner or member with repository creation permission. Install GitHub CLI and authenticate locally:
+The `.github/workflows/release.yml` workflow creates the `v1.0.4` prerelease with the DEB, matching checksum, source archive and compatibility report. It runs when that workflow file is pushed to `main`.
 
-   ```sh
-   gh auth login --hostname github.com
-   gh auth status
-   gh api user --jq .login
-   ```
+## Enable Sileo hosting
 
-2. From this project directory, create the public source repository and push the prepared branch after reviewing the staged file list:
+GitHub Pages must be enabled once by a repository administrator:
 
-   ```sh
-   git status --short
-   git add .
-   git diff --cached --check
-   git commit -m "Prepare Shamsara 1.0.4 release candidate"
-   git tag -a v1.0.4 -m "Shamsara 1.0.4 release candidate"
-   gh repo create MilMit/Shamsara --public --source=. --remote=origin \
-     --description "Persian Solar Hijri calendar integration for rootful iOS 12"
-   git push -u origin main
-   git push origin v1.0.4
-   ```
+1. Open **MilMit/Shamsara → Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
+3. If prompted, allow the `github-pages` deployment environment.
+4. Open **Actions → Deploy Shamsara APT to Pages** and rerun its latest failed run.
 
-   If GitHub reports that the repository already exists, inspect it first and set its URL as `origin`; do not overwrite its history.
+The workflow builds the APT indices from the verified DEB and deploys the site. Check that the root page, `Release`, `Packages.gz` and package download all respond over HTTPS. Then add `https://milmit.github.io/Shamsara/` in Sileo using **Sources → +**. This publishes a standalone source; it does not add Shamsara to Sileo's default repositories.
 
-3. Create a GitHub Release from tag `v1.0.4` and attach the package and matching SHA256 file from `~/Downloads/Shamsara/`. Describe it as a release candidate and state clearly that the new features still need physical-device verification.
+The workflow publishes an unsigned APT repository. Never upload an APT private signing key to GitHub. A separate signing setup can be added later with a protected secret.
 
-## Sileo repository
+## Verification status
 
-After the source repository and release exist, open repository **Settings → Pages**, choose GitHub Actions as the publishing source, and allow the `github-pages` deployment environment if GitHub asks. Run **Actions → Deploy Shamsara APT to Pages → Run workflow** with `v1.0.4`. The workflow downloads the release DEB, verifies its checksum, generates the APT indices and deploys the site.
-
-The expected source URL is `https://milmit.github.io/Shamsara/`. Verify that its landing page, `Release`, `Packages.gz`, and package download are reachable over HTTPS before adding the source in Sileo or sharing it. Users add it in **Sileo → Sources → +**. This creates a standalone source; it does not automatically add the package to Sileo's default repositories.
-
-The Pages workflow publishes an unsigned APT repository. A dedicated APT signing key can be configured later; never upload a private signing key to GitHub.
+The DEB compiles for ARM64 with an iOS 12 deployment target and passes package structure, dependency, binary architecture, ownership and installation-layout validation. It has not been installed or verified on a physical iPhone. The GitHub Pages deployment remains pending the one-time Pages setting above. Keep the GitHub release labeled as a prerelease until device verification is complete.
