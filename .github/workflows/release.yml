@@ -61,3 +61,5 @@ jobs:
               "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz" \
               COMPATIBILITY.md
           fi
+          gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/v1.0.4" \
+            --field sha="$GITHUB_SHA" --field force=true
