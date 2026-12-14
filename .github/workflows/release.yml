@@ -1,0 +1,52 @@
+name: Publish Shamsara 1.0.4 release candidate
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - .github/workflows/release.yml
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the release package
+        run: |
+          set -euo pipefail
+          package='apt/debs/org.shamsara.calendar_1.0.4_iphoneos-arm.deb'
+          sha256sum --strict -c apt/SHA256SUMS
+          test "$(dpkg-deb -f "$package" Version)" = '1.0.4'
+          test "$(dpkg-deb -f "$package" Maintainer)" = 'MilMit'
+      - name: Prepare release assets
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/shamsara-release"
+          cp apt/debs/org.shamsara.calendar_1.0.4_iphoneos-arm.deb "$RUNNER_TEMP/shamsara-release/Shamsara-iOS12-arm64.deb"
+          (cd "$RUNNER_TEMP/shamsara-release" && sha256sum Shamsara-iOS12-arm64.deb > SHA256SUMS)
+          git archive --format=tar.gz --prefix=Shamsara-1.0.4/ "$GITHUB_SHA" \
+            > "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz"
+      - name: Create the GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v1.0.4 \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title 'Shamsara 1.0.4 release candidate' \
+            --notes-file docs/release-notes.md \
+            "$RUNNER_TEMP/shamsara-release/Shamsara-iOS12-arm64.deb" \
+            "$RUNNER_TEMP/shamsara-release/SHA256SUMS" \
+            "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz" \
+            COMPATIBILITY.md
