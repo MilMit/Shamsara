@@ -37,7 +37,8 @@ expected = {
     "ShamsaraCalendar.plist": ["com.apple.mobilecal"],
     "ShamsaraNativeSettings.plist": ["com.apple.Preferences"],
     "ShamsaraApplications.plist": ["com.apple.mobilesafari", "com.apple.reminders", "com.apple.MobileSMS",
-                                 "com.apple.mobilephone", "com.apple.mobileslideshow", "com.apple.DocumentsApp"],
+                                 "com.apple.mobilephone", "com.apple.mobileslideshow", "com.apple.DocumentsApp",
+                                 "com.apple.mobilecal"],
 }
 for path, identifiers in expected.items():
     raw = (root / path).read_text()
