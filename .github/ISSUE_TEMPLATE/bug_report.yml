@@ -1,0 +1,16 @@
+name: Bug report
+description: Report a reproducible Shamsara problem
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Device, iOS, jailbreak and Shamsara version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Affected screen, enabled modules and steps
+      description: Include expected and actual behavior. Review logs and screenshots for private information before attaching them.
+    validations:
+      required: true

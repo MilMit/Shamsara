@@ -1,0 +1,29 @@
+name: Source and Foundation tests
+
+on:
+  push:
+  pull_request:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test.sh
+      - run: git diff --check
+  foundation:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/test.sh --host-report test-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: macos-foundation-report
+          path: test-report.md

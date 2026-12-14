@@ -1,0 +1,1 @@
+{ Filter = { Bundles = ( "com.apple.mobilesafari", "com.apple.reminders", "com.apple.MobileSMS", "com.apple.mobilephone", "com.apple.mobileslideshow", "com.apple.DocumentsApp", "com.apple.mobilecal" ); }; }

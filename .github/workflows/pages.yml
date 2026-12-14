@@ -1,0 +1,41 @@
+name: Deploy Shamsara APT to Pages
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: shamsara-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Verify the packaged release candidate
+        run: sha256sum --strict -c apt/SHA256SUMS
+      - env:
+          APT_BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: scripts/generate-apt-repo.sh apt/debs/org.shamsara.calendar_1.0.4_iphoneos-arm.deb .build/site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .build/site
+      - id: deployment
+        uses: actions/deploy-pages@v4

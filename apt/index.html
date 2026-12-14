@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shamsara for iOS 12</title>
+  <style>
+    body{margin:0;background:#f5f0e2;color:#123635;font:1rem/1.6 system-ui,sans-serif}
+    main{max-width:39rem;margin:10vh auto;padding:2rem}
+    img{width:80px;height:80px}
+    a{color:#0b4542;text-underline-offset:.2em}
+    code{overflow-wrap:anywhere}
+    @media(prefers-color-scheme:dark){body{background:#152629;color:#faecce}a{color:#f3c771}}
+  </style>
+</head>
+<body>
+  <main>
+    <img src="./assets/icon.png" alt="">
+    <h1>Shamsara · شمسارا</h1>
+    <p>Persian Solar Hijri calendar integration for rootful ARM64 devices on iOS 12. Hardware testing is pending.</p>
+    <p>In Sileo, open Sources, add the URL below, and search for Shamsara.</p>
+    <p><code id="source"></code></p>
+    <p><a href="./Packages">Package index</a> · <a href="./depiction/Shamsara.json">Package depiction</a></p>
+    <p>Maintained by <a href="https://milmit.net/">MilMit</a> · <a href="https://t.me/milmit_net">Telegram</a> · <a href="https://instagram.com/milmit_net">Instagram</a> · <a href="https://github.com/MilMit">GitHub</a></p>
+  </main>
+  <script>document.getElementById("source").textContent = new URL("./", location.href).href;</script>
+</body>
+</html>

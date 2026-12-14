@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "version": "2026.1",
+  "source": "University of Tehran Calendar Center official calendars and Encyclopaedia Iranica. See Holidays/sources.md.",
+  "occasions": [
+    {
+      "id": "nowruz",
+      "month": 1,
+      "day": 1,
+      "category": "cultural",
+      "status": "traditional",
+      "en": "Nowruz",
+      "fa": "نوروز"
+    },
+    {
+      "id": "sizdah-bedar",
+      "month": 1,
+      "day": 13,
+      "category": "cultural",
+      "status": "traditional",
+      "en": "Sizdah Bedar",
+      "fa": "سیزده‌به‌در"
+    },
+    {
+      "id": "mehregan",
+      "month": 7,
+      "day": 16,
+      "category": "cultural",
+      "status": "traditional",
+      "en": "Mehregan",
+      "fa": "جشن مهرگان"
+    },
+    {
+      "id": "students-day",
+      "month": 9,
+      "day": 16,
+      "category": "national",
+      "status": "traditional",
+      "en": "Student Day",
+      "fa": "روز دانشجو"
+    },
+    {
+      "id": "yalda",
+      "month": 9,
+      "day": 30,
+      "category": "cultural",
+      "status": "traditional",
+      "en": "Yalda Night",
+      "fa": "شب یلدا"
+    },
+    {
+      "id": "eid-fitr-start-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 1,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Fitr",
+      "fa": "عید فطر"
+    },
+    {
+      "id": "nowruz-1-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 1,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Nowruz public holiday",
+      "fa": "تعطیل نوروز"
+    },
+    {
+      "id": "eid-fitr-start-second-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 2,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Fitr holiday",
+      "fa": "تعطیل عید فطر"
+    },
+    {
+      "id": "nowruz-2-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 2,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Nowruz public holiday",
+      "fa": "تعطیل نوروز"
+    },
+    {
+      "id": "nowruz-3-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 3,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Nowruz public holiday",
+      "fa": "تعطیل نوروز"
+    },
+    {
+      "id": "nowruz-4-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 4,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Nowruz public holiday",
+      "fa": "تعطیل نوروز"
+    },
+    {
+      "id": "republic-day-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 12,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Islamic Republic Day",
+      "fa": "روز جمهوری اسلامی"
+    },
+    {
+      "id": "nature-day-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 13,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Nature Day",
+      "fa": "روز طبیعت"
+    },
+    {
+      "id": "sadiq-1405",
+      "year": 1405,
+      "month": 1,
+      "day": 25,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Imam Ja’far al-Sadiq",
+      "fa": "شهادت امام جعفر صادق"
+    },
+    {
+      "id": "adha-1405",
+      "year": 1405,
+      "month": 3,
+      "day": 6,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Adha",
+      "fa": "عید قربان"
+    },
+    {
+      "id": "ghadir-1405",
+      "year": 1405,
+      "month": 3,
+      "day": 14,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Ghadir",
+      "fa": "عید غدیر خم"
+    },
+    {
+      "id": "khomeini-death-1405",
+      "year": 1405,
+      "month": 3,
+      "day": 14,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Anniversary of Ayatollah Khomeini’s death",
+      "fa": "رحلت امام خمینی"
+    },
+    {
+      "id": "khordad-15-1405",
+      "year": 1405,
+      "month": 3,
+      "day": 15,
+      "category": "official",
+      "status": "confirmed",
+      "en": "15 Khordad anniversary",
+      "fa": "سالروز قیام ۱۵ خرداد"
+    },
+    {
+      "id": "tasua-1405",
+      "year": 1405,
+      "month": 4,
+      "day": 3,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Tasua",
+      "fa": "تاسوعای حسینی"
+    },
+    {
+      "id": "ashura-1405",
+      "year": 1405,
+      "month": 4,
+      "day": 4,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Ashura",
+      "fa": "عاشورای حسینی"
+    },
+    {
+      "id": "arbaeen-1405",
+      "year": 1405,
+      "month": 5,
+      "day": 13,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Arbaeen",
+      "fa": "اربعین حسینی"
+    },
+    {
+      "id": "prophet-hasan-1405",
+      "year": 1405,
+      "month": 5,
+      "day": 21,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Prophet Muhammad and Imam Hasan",
+      "fa": "رحلت پیامبر و شهادت امام حسن مجتبی"
+    },
+    {
+      "id": "reza-1405",
+      "year": 1405,
+      "month": 5,
+      "day": 22,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Imam Reza",
+      "fa": "شهادت امام رضا"
+    },
+    {
+      "id": "askari-1405",
+      "year": 1405,
+      "month": 5,
+      "day": 30,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Imam Hasan al-Askari",
+      "fa": "شهادت امام حسن عسکری"
+    },
+    {
+      "id": "mawlid-1405",
+      "year": 1405,
+      "month": 6,
+      "day": 8,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Birth of Prophet Muhammad and Imam Ja’far al-Sadiq",
+      "fa": "میلاد پیامبر و امام جعفر صادق"
+    },
+    {
+      "id": "fatima-1405",
+      "year": 1405,
+      "month": 8,
+      "day": 22,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Fatima al-Zahra",
+      "fa": "شهادت حضرت فاطمه زهرا"
+    },
+    {
+      "id": "ali-birth-1405",
+      "year": 1405,
+      "month": 10,
+      "day": 2,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Birth of Imam Ali",
+      "fa": "ولادت امام علی"
+    },
+    {
+      "id": "mabath-1405",
+      "year": 1405,
+      "month": 10,
+      "day": 16,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Mab’ath",
+      "fa": "مبعث پیامبر"
+    },
+    {
+      "id": "mahdi-birth-1405",
+      "year": 1405,
+      "month": 11,
+      "day": 4,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Birth of Imam Mahdi",
+      "fa": "ولادت امام مهدی"
+    },
+    {
+      "id": "revolution-1405",
+      "year": 1405,
+      "month": 11,
+      "day": 22,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Anniversary of the Iranian Revolution",
+      "fa": "سالروز پیروزی انقلاب اسلامی"
+    },
+    {
+      "id": "qadr-6-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 6,
+      "category": "religious",
+      "status": "confirmed",
+      "en": "Night of Qadr",
+      "fa": "شب قدر"
+    },
+    {
+      "id": "qadr-8-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 8,
+      "category": "religious",
+      "status": "confirmed",
+      "en": "Night of Qadr",
+      "fa": "شب قدر"
+    },
+    {
+      "id": "ali-death-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 9,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Death of Imam Ali",
+      "fa": "شهادت امام علی"
+    },
+    {
+      "id": "qadr-10-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 10,
+      "category": "religious",
+      "status": "confirmed",
+      "en": "Night of Qadr",
+      "fa": "شب قدر"
+    },
+    {
+      "id": "eid-fitr-end-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 19,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Fitr",
+      "fa": "عید فطر"
+    },
+    {
+      "id": "eid-fitr-end-second-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 20,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Eid al-Fitr holiday",
+      "fa": "تعطیل عید فطر"
+    },
+    {
+      "id": "oil-nationalization-1405",
+      "year": 1405,
+      "month": 12,
+      "day": 29,
+      "category": "official",
+      "status": "confirmed",
+      "en": "Oil Nationalization Day",
+      "fa": "روز ملی شدن صنعت نفت"
+    }
+  ]
+}

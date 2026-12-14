@@ -1,0 +1,10 @@
+Package: org.shamsara.calendar
+Name: Shamsara
+Version: 1.0.4
+Architecture: iphoneos-arm
+Description: Persian Solar Hijri calendar presentation and calendar tools for iOS 12.
+Maintainer: MilMit
+Author: MilMit
+Homepage: https://milmit.net/
+Section: Tweaks
+Depends: firmware (>= 12.0), firmware (<< 13.0), org.coolstar.libhooker | mobilesubstrate, preferenceloader

@@ -1,0 +1,12 @@
+.env
+.theos/
+packages/
+.build/
+dist/
+*.dSYM/
+.DS_Store
+__pycache__/
+apt/debs/
+apt/Packages*
+apt/Release*
+apt/InRelease

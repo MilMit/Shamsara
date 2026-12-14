@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["schema", "version", "source", "occasions"],
+  "properties": {
+    "schema": {"const": 1},
+    "version": {"type": "string", "minLength": 1, "maxLength": 60},
+    "source": {"type": "string", "minLength": 1, "maxLength": 300},
+    "occasions": {
+      "type": "array", "maxItems": 900,
+      "items": {
+        "type": "object",
+        "required": ["id", "month", "day", "category", "en", "fa"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1, "maxLength": 80},
+          "year": {"type": "integer", "minimum": 1200, "maximum": 1700},
+          "month": {"type": "integer", "minimum": 1, "maximum": 12},
+          "day": {"type": "integer", "minimum": 1, "maximum": 31},
+          "category": {"enum": ["official", "national", "cultural", "religious", "personal"]},
+          "status": {"enum": ["confirmed", "estimated", "traditional"]},
+          "en": {"type": "string", "minLength": 1, "maxLength": 140},
+          "fa": {"type": "string", "minLength": 1, "maxLength": 140}
+        },
+        "allOf": [
+          {"if": {"properties": {"category": {"const": "official"}}},
+           "then": {"required": ["year", "status"], "properties": {"status": {"const": "confirmed"}}}},
+          {"if": {"properties": {"category": {"const": "religious"}}},
+           "then": {"required": ["year", "status"], "properties": {"status": {"enum": ["confirmed", "estimated"]}}}}
+        ]
+      }
+    }
+  }
+}

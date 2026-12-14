@@ -1,0 +1,24 @@
+{
+  "class": "DepictionTabView",
+  "tintColor": "#0B4542",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Details",
+      "views": [
+        {"class": "DepictionHeaderView", "title": "Shamsara 1.0.4"},
+        {"class": "DepictionTableTextView", "title": "Maintainer", "text": "MilMit · milmit.net"},
+        {"class": "DepictionMarkdownView", "markdown": "Persian Solar Hijri calendar for rootful ARM64 iOS 12, with day bookmarks, Photos links, date conversion and time-zone comparison. Release candidate. The new features need device testing."},
+        {"class": "DepictionTableTextView", "title": "Architecture", "text": "iphoneos-arm"},
+        {"class": "DepictionTableTextView", "title": "Test target", "text": "iPhone 5s · iOS 12.5.8 · Chimera"}
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Changelog",
+      "views": [
+        {"class": "DepictionMarkdownView", "markdown": "1.0.4 adds Solar Hijri date planning, natural-language and batch conversion, annual event forecasts, a daily timeline, and multi-zone event date previews."}
+      ]
+    }
+  ]
+}

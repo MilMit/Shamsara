@@ -1,0 +1,10 @@
+{
+    entry = {
+        bundle = ShamsaraPrefs;
+        cell = PSLinkCell;
+        detail = SHMSettingsController;
+        isController = 1;
+        icon = icon.png;
+        label = "Shamsara · شمسارا";
+    };
+}

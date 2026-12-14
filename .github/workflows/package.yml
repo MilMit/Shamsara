@@ -1,0 +1,50 @@
+name: Build iOS 12 packages on a configured Mac
+
+on:
+  workflow_dispatch:
+
+defaults:
+  run:
+    shell: bash
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: [self-hosted, macOS, shamsara-ios12]
+    env:
+      THEOS: ${{ vars.THEOS_PATH }}
+      IOS_SDK_VERSION: '12.4'
+    steps:
+      - uses: actions/checkout@v4
+      - run: scripts/build.sh
+      - run: scripts/test.sh --host-report dist/test-report.md
+      - run: |
+          cd dist
+          shasum -a 256 ./*.deb ./*.md > SHA256SUMS
+          shasum -a 256 -c SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shamsara-ios12-native
+          path: dist/
+          if-no-files-found: error
+  validate:
+    runs-on: ubuntu-24.04
+    needs: build
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: shamsara-ios12-native
+          path: dist/
+      - run: |
+          cd dist
+          sha256sum -c SHA256SUMS
+      - run: scripts/validate-package.sh dist/*.deb | tee package-validation-report.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shamsara-ios12-validated
+          path: |
+            dist/
+            package-validation-report.md
