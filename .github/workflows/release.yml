@@ -40,13 +40,24 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create v1.0.4 \
-            --repo "$GITHUB_REPOSITORY" \
-            --target "$GITHUB_SHA" \
-            --prerelease \
-            --title 'Shamsara 1.0.4 release candidate' \
-            --notes-file docs/release-notes.md \
-            "$RUNNER_TEMP/shamsara-release/Shamsara-iOS12-arm64.deb" \
-            "$RUNNER_TEMP/shamsara-release/SHA256SUMS" \
-            "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz" \
-            COMPATIBILITY.md
+          if gh release view v1.0.4 --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload v1.0.4 --repo "$GITHUB_REPOSITORY" --clobber \
+              "$RUNNER_TEMP/shamsara-release/Shamsara-iOS12-arm64.deb" \
+              "$RUNNER_TEMP/shamsara-release/SHA256SUMS" \
+              "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz" \
+              COMPATIBILITY.md
+            gh release edit v1.0.4 --repo "$GITHUB_REPOSITORY" \
+              --prerelease --title 'Shamsara 1.0.4 release candidate' \
+              --notes-file docs/release-notes.md
+          else
+            gh release create v1.0.4 \
+              --repo "$GITHUB_REPOSITORY" \
+              --target "$GITHUB_SHA" \
+              --prerelease \
+              --title 'Shamsara 1.0.4 release candidate' \
+              --notes-file docs/release-notes.md \
+              "$RUNNER_TEMP/shamsara-release/Shamsara-iOS12-arm64.deb" \
+              "$RUNNER_TEMP/shamsara-release/SHA256SUMS" \
+              "$RUNNER_TEMP/shamsara-release/Shamsara-1.0.4-source.tar.gz" \
+              COMPATIBILITY.md
+          fi
